@@ -1,0 +1,46 @@
+id: comp-ops-app
+name: comp-ops-app
+version: 1.0.0
+services:
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+      externalEntraExchange: true
+    password:
+      enabled: false
+    allowedRedirectUris:
+      - http://localhost:5173
+      - http://127.0.0.1:5173
+      - https://<your-app-host>.webapp.fabricapps.net
+  data:
+    enabled: false
+    path: packages/data
+    buildCommand: npm run build
+  staticHosting:
+    enabled: true
+    path: packages/frontend
+    folder: dist
+    buildCommand: npm run build:fabric
+    indexDocument: index.html
+    assetAccess: protected
+    embedded:
+      only: false
+  storage:
+    enabled: false
+  functions:
+    enabled: true
+    path: packages/functions
+    buildCommand: npm run build
+    auth:
+      type: application
+connectors:
+  - name: contoso_comp_db
+    type: fabric-sqldatabase
+    config:
+      workspaceId: <YOUR_WORKSPACE_ID>
+      itemId: <YOUR_SQL_DB_ITEM_ID>
+    auth:
+      type: application
+    operations:
+      - name: read

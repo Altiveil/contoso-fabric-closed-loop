@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# Rayfin / environment
+.env
+.deployments.json
+local.settings.json
+
+# Data (official dummy data is NOT redistributed; get it from the official link)
+contoso.zip
+contoso-coffee-dummy-data/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

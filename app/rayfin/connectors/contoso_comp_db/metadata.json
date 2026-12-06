@@ -1,0 +1,237 @@
+{
+  "source": "contoso_comp_db",
+  "connector": "fabric-sqldatabase",
+  "connectionString": "<your-sql-database-endpoint>.database.fabric.microsoft.com",
+  "discoveredAt": "2026-12-05T11:46:43.747Z",
+  "schemas": [
+    {
+      "schemaName": "dbo",
+      "tables": [
+        {
+          "tableName": "app_incidents",
+          "columns": [
+            {
+              "columnName": "incident_id",
+              "dataType": "nvarchar",
+              "isNullable": false,
+              "maxLength": 36
+            },
+            {
+              "columnName": "detected_at",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6,
+              "default": "(sysutcdatetime())"
+            },
+            {
+              "columnName": "platform",
+              "dataType": "nvarchar",
+              "isNullable": false,
+              "maxLength": 20
+            },
+            {
+              "columnName": "app_version",
+              "dataType": "nvarchar",
+              "isNullable": false,
+              "maxLength": 20
+            },
+            {
+              "columnName": "metric_name",
+              "dataType": "nvarchar",
+              "isNullable": false,
+              "maxLength": 50
+            },
+            {
+              "columnName": "metric_value",
+              "dataType": "float",
+              "isNullable": false,
+              "precision": 53
+            },
+            {
+              "columnName": "status",
+              "dataType": "nvarchar",
+              "isNullable": false,
+              "maxLength": 20,
+              "default": "('OPEN')"
+            },
+            {
+              "columnName": "resolution_note",
+              "dataType": "nvarchar",
+              "isNullable": true,
+              "maxLength": 500
+            }
+          ],
+          "primaryKeyColumns": [
+            "incident_id"
+          ]
+        },
+        {
+          "tableName": "compensation_actions",
+          "columns": [
+            {
+              "columnName": "case_id",
+              "dataType": "uniqueidentifier",
+              "isNullable": false,
+              "default": "(newid())"
+            },
+            {
+              "columnName": "incident_id",
+              "dataType": "nvarchar",
+              "isNullable": false,
+              "maxLength": 36
+            },
+            {
+              "columnName": "identity_type",
+              "dataType": "nvarchar",
+              "isNullable": false,
+              "maxLength": 20
+            },
+            {
+              "columnName": "identity_key",
+              "dataType": "nvarchar",
+              "isNullable": false,
+              "maxLength": 64
+            },
+            {
+              "columnName": "customer_id",
+              "dataType": "nvarchar",
+              "isNullable": true,
+              "maxLength": 50
+            },
+            {
+              "columnName": "victim_tier",
+              "dataType": "nvarchar",
+              "isNullable": false,
+              "maxLength": 30
+            },
+            {
+              "columnName": "error_count",
+              "dataType": "int",
+              "isNullable": false,
+              "precision": 10,
+              "scale": 0,
+              "default": "((0))"
+            },
+            {
+              "columnName": "first_error_at",
+              "dataType": "datetime2",
+              "isNullable": true,
+              "datePrecision": 6
+            },
+            {
+              "columnName": "estimated_loss_jpy",
+              "dataType": "decimal",
+              "isNullable": false,
+              "precision": 12,
+              "scale": 2,
+              "default": "((0))"
+            },
+            {
+              "columnName": "action_status",
+              "dataType": "nvarchar",
+              "isNullable": false,
+              "maxLength": 20,
+              "default": "('PENDING')"
+            },
+            {
+              "columnName": "delivery_channel",
+              "dataType": "nvarchar",
+              "isNullable": true,
+              "maxLength": 30
+            },
+            {
+              "columnName": "coupon_code",
+              "dataType": "nvarchar",
+              "isNullable": true,
+              "maxLength": 50
+            },
+            {
+              "columnName": "compensation_jpy",
+              "dataType": "decimal",
+              "isNullable": true,
+              "precision": 12,
+              "scale": 2
+            },
+            {
+              "columnName": "operator_email",
+              "dataType": "nvarchar",
+              "isNullable": true,
+              "maxLength": 100
+            },
+            {
+              "columnName": "operator_note",
+              "dataType": "nvarchar",
+              "isNullable": true,
+              "maxLength": 500
+            },
+            {
+              "columnName": "updated_at",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6,
+              "default": "(sysutcdatetime())"
+            }
+          ],
+          "primaryKeyColumns": [
+            "case_id"
+          ]
+        },
+        {
+          "tableName": "compensation_audit_log",
+          "columns": [
+            {
+              "columnName": "audit_id",
+              "dataType": "bigint",
+              "isNullable": false,
+              "precision": 19,
+              "scale": 0,
+              "identity": {
+                "seed": "1",
+                "increment": "1"
+              }
+            },
+            {
+              "columnName": "case_id",
+              "dataType": "uniqueidentifier",
+              "isNullable": false
+            },
+            {
+              "columnName": "prev_status",
+              "dataType": "nvarchar",
+              "isNullable": true,
+              "maxLength": 20
+            },
+            {
+              "columnName": "new_status",
+              "dataType": "nvarchar",
+              "isNullable": false,
+              "maxLength": 20
+            },
+            {
+              "columnName": "changed_by",
+              "dataType": "nvarchar",
+              "isNullable": false,
+              "maxLength": 100
+            },
+            {
+              "columnName": "changed_at",
+              "dataType": "datetime2",
+              "isNullable": false,
+              "datePrecision": 6,
+              "default": "(sysutcdatetime())"
+            },
+            {
+              "columnName": "note",
+              "dataType": "nvarchar",
+              "isNullable": true,
+              "maxLength": 500
+            }
+          ],
+          "primaryKeyColumns": [
+            "audit_id"
+          ]
+        }
+      ]
+    }
+  ]
+}
